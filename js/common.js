@@ -1,3 +1,83 @@
+const UserManager = {
+    STORAGE_KEY: 'yytaobao_users',
+    
+    getUsers() {
+        const users = localStorage.getItem(this.STORAGE_KEY);
+        return users ? JSON.parse(users) : {};
+    },
+    
+    saveUsers(users) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(users));
+    },
+    
+    register(username, phone, password) {
+        const users = this.getUsers();
+        
+        if (users[username]) {
+            return { success: false, message: '该用户名已被注册' };
+        }
+        
+        for (const user of Object.values(users)) {
+            if (user.phone === phone) {
+                return { success: false, message: '该手机号已被注册' };
+            }
+        }
+        
+        users[username] = {
+            username: username,
+            phone: phone,
+            password: password,
+            createdAt: new Date().toISOString()
+        };
+        
+        this.saveUsers(users);
+        return { success: true, message: '注册成功' };
+    },
+    
+    login(username, password) {
+        const users = this.getUsers();
+        
+        if (Object.keys(users).length === 0) {
+            return { success: false, message: '账号不存在，请先注册', needRegister: true };
+        }
+        
+        const user = users[username];
+        
+        if (!user) {
+            for (const u of Object.values(users)) {
+                if (u.phone === username) {
+                    if (u.password === password) {
+                        return { success: true, user: u };
+                    } else {
+                        return { success: false, message: '密码错误' };
+                    }
+                }
+            }
+            return { success: false, message: '账号不存在，请先注册', needRegister: true };
+        }
+        
+        if (user.password !== password) {
+            return { success: false, message: '密码错误' };
+        }
+        
+        return { success: true, user: user };
+    },
+    
+    setCurrentUser(username, remember) {
+        const userData = { username: username, remember: remember };
+        localStorage.setItem('yytaobao_current_user', JSON.stringify(userData));
+    },
+    
+    getCurrentUser() {
+        const user = localStorage.getItem('yytaobao_current_user');
+        return user ? JSON.parse(user) : null;
+    },
+    
+    logout() {
+        localStorage.removeItem('yytaobao_current_user');
+    }
+};
+
 const Cart = {
     getCart() {
         const cart = localStorage.getItem('yytaobao_cart');
@@ -221,8 +301,34 @@ function generateStars(rating) {
     return stars;
 }
 
+function updateUserNav() {
+    const currentUser = UserManager.getCurrentUser();
+    const loginLink = document.getElementById('login-link');
+    const registerLink = document.getElementById('register-link');
+    
+    if (currentUser) {
+        if (loginLink) {
+            loginLink.innerHTML = `👤 ${currentUser.username}`;
+            loginLink.href = '#';
+            loginLink.onclick = null;
+        }
+        if (registerLink) {
+            registerLink.textContent = '退出登录';
+            registerLink.href = '#';
+            registerLink.onclick = function(e) {
+                e.preventDefault();
+                if (confirm('确定要退出登录吗？')) {
+                    UserManager.logout();
+                    location.reload();
+                }
+            };
+        }
+    }
+}
+
 function initCommonElements() {
     Cart.updateCartCount();
+    updateUserNav();
     
     const searchInput = document.getElementById('search-input');
     const searchBtn = document.getElementById('search-btn');
