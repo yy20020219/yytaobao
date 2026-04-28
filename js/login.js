@@ -1,3 +1,83 @@
+const UserManager = {
+    STORAGE_KEY: 'yytaobao_users',
+    
+    getUsers() {
+        const users = localStorage.getItem(this.STORAGE_KEY);
+        return users ? JSON.parse(users) : {};
+    },
+    
+    saveUsers(users) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(users));
+    },
+    
+    register(username, phone, password) {
+        const users = this.getUsers();
+        
+        if (users[username]) {
+            return { success: false, message: '该用户名已被注册' };
+        }
+        
+        for (const user of Object.values(users)) {
+            if (user.phone === phone) {
+                return { success: false, message: '该手机号已被注册' };
+            }
+        }
+        
+        users[username] = {
+            username: username,
+            phone: phone,
+            password: password,
+            createdAt: new Date().toISOString()
+        };
+        
+        this.saveUsers(users);
+        return { success: true, message: '注册成功' };
+    },
+    
+    login(username, password) {
+        const users = this.getUsers();
+        
+        if (Object.keys(users).length === 0) {
+            return { success: false, message: '账号不存在，请先注册', needRegister: true };
+        }
+        
+        const user = users[username];
+        
+        if (!user) {
+            for (const u of Object.values(users)) {
+                if (u.phone === username) {
+                    if (u.password === password) {
+                        return { success: true, user: u };
+                    } else {
+                        return { success: false, message: '密码错误' };
+                    }
+                }
+            }
+            return { success: false, message: '账号不存在，请先注册', needRegister: true };
+        }
+        
+        if (user.password !== password) {
+            return { success: false, message: '密码错误' };
+        }
+        
+        return { success: true, user: user };
+    },
+    
+    setCurrentUser(username, remember) {
+        const userData = { username: username, remember: remember };
+        localStorage.setItem('yytaobao_current_user', JSON.stringify(userData));
+    },
+    
+    getCurrentUser() {
+        const user = localStorage.getItem('yytaobao_current_user');
+        return user ? JSON.parse(user) : null;
+    },
+    
+    logout() {
+        localStorage.removeItem('yytaobao_current_user');
+    }
+};
+
 document.addEventListener('DOMContentLoaded', function() {
     initTabs();
     initLoginForm();
@@ -69,35 +149,34 @@ function initLoginForm() {
         
         if (hasError) return;
         
-        const rememberMe = document.getElementById('remember-me').checked;
+        const result = UserManager.login(username, password);
         
-        if (rememberMe) {
-            localStorage.setItem('yytaobao_user', JSON.stringify({
-                username: username,
-                remember: true
-            }));
+        if (result.success) {
+            const rememberMe = document.getElementById('remember-me').checked;
+            UserManager.setCurrentUser(username, rememberMe);
+            
+            Toast.show('登录成功！');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
         } else {
-            localStorage.removeItem('yytaobao_user');
+            if (result.needRegister) {
+                Toast.show(result.message);
+                setTimeout(() => {
+                    document.querySelector('.login-tab[data-type="register"]').click();
+                    document.getElementById('register-username').value = username;
+                }, 1500);
+            } else {
+                showError(passwordInput, result.message);
+            }
         }
-        
-        Toast.show('登录成功！');
-        
-        setTimeout(() => {
-            window.location.href = 'index.html';
-        }, 1000);
     });
     
-    const savedUser = localStorage.getItem('yytaobao_user');
-    if (savedUser) {
-        try {
-            const user = JSON.parse(savedUser);
-            if (user.remember) {
-                usernameInput.value = user.username;
-                document.getElementById('remember-me').checked = true;
-            }
-        } catch (e) {
-            console.error('Failed to parse saved user:', e);
-        }
+    const savedUser = UserManager.getCurrentUser();
+    if (savedUser && savedUser.remember) {
+        usernameInput.value = savedUser.username;
+        document.getElementById('remember-me').checked = true;
     }
 }
 
@@ -160,12 +239,18 @@ function initRegisterForm() {
         
         if (hasError) return;
         
-        Toast.show('注册成功！请登录');
+        const result = UserManager.register(username, phone, password);
         
-        setTimeout(() => {
-            document.querySelector('.login-tab[data-type="login"]').click();
-            document.getElementById('login-username').value = username;
-        }, 1000);
+        if (result.success) {
+            Toast.show('注册成功！请登录');
+            
+            setTimeout(() => {
+                document.querySelector('.login-tab[data-type="login"]').click();
+                document.getElementById('login-username').value = username;
+            }, 1000);
+        } else {
+            Toast.show(result.message);
+        }
     });
 }
 
