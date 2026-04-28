@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 淘宝风格购物商城</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-left">
+                    <a href="#" class="welcome">欢迎来到淘宝购物商城!</a>
+                </div>
+                <div class="top-right">
+                    <a href="login.html" id="login-link">请登录</a>
+                    <a href="login.html" id="register-link">免费注册</a>
+                    <a href="#" id="my-order">我的订单</a>
+                    <a href="cart.html" class="cart-link">
+                        <span class="cart-icon">🛒</span>
+                        购物车
+                        <span id="cart-count" class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="index.html">淘宝网</a></h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="login-page">
+            <div class="container">
+                <div class="login-wrapper">
+                    <div class="login-box">
+                        <div class="login-tabs">
+                            <span class="login-tab active" data-type="login">登录</span>
+                            <span class="login-tab" data-type="register">注册</span>
+                        </div>
+                        
+                        <form id="login-form" class="login-form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">👤</span>
+                                </label>
+                                <input type="text" id="login-username" class="form-input" placeholder="用户名/手机号">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">🔒</span>
+                                </label>
+                                <input type="password" id="login-password" class="form-input" placeholder="密码">
+                            </div>
+                            <div class="form-options">
+                                <label class="remember-me">
+                                    <input type="checkbox" id="remember-me">
+                                    <span>记住我</span>
+                                </label>
+                                <a href="#" class="forgot-password">忘记密码?</a>
+                            </div>
+                            <button type="submit" class="btn btn-login">登录</button>
+                            <div class="register-link">
+                                <span>还没有账号?</span>
+                                <a href="#" id="go-register">立即注册</a>
+                            </div>
+                        </form>
+                        
+                        <form id="register-form" class="login-form" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">👤</span>
+                                </label>
+                                <input type="text" id="register-username" class="form-input" placeholder="用户名">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">📱</span>
+                                </label>
+                                <input type="text" id="register-phone" class="form-input" placeholder="手机号">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">🔒</span>
+                                </label>
+                                <input type="password" id="register-password" class="form-input" placeholder="密码（至少6位）">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="icon">🔒</span>
+                                </label>
+                                <input type="password" id="register-confirm" class="form-input" placeholder="确认密码">
+                            </div>
+                            <button type="submit" class="btn btn-register">立即注册</button>
+                            <div class="register-link">
+                                <span>已有账号?</span>
+                                <a href="#" id="go-login">立即登录</a>
+                            </div>
+                        </form>
+                        
+                        <div class="third-login">
+                            <p>其他登录方式</p>
+                            <div class="third-icons">
+                                <a href="#" class="third-icon wechat">微信</a>
+                                <a href="#" class="third-icon qq">QQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer login-footer">
+        <div class="container">
+            <div class="footer-info">
+                <p>联系方式：400-800-8888 | 邮箱：service@taobao.com</p>
+                <p>友情链接：<a href="#">天猫</a> | <a href="#">聚划算</a> | <a href="#">飞猪</a> | <a href="#">支付宝</a></p>
+                <p class="copyright">© 2024 淘宝风格购物商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
