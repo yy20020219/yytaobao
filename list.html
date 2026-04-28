@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品列表 - 淘宝风格购物商城</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-left">
+                    <a href="#" class="welcome">欢迎来到淘宝购物商城!</a>
+                </div>
+                <div class="top-right">
+                    <a href="login.html" id="login-link">请登录</a>
+                    <a href="login.html" id="register-link">免费注册</a>
+                    <a href="#" id="my-order">我的订单</a>
+                    <a href="cart.html" class="cart-link">
+                        <span class="cart-icon">🛒</span>
+                        购物车
+                        <span id="cart-count" class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="index.html">淘宝网</a></h1>
+                </div>
+                
+                <div class="search-box">
+                    <div class="search-tabs">
+                        <span class="tab active" data-type="product">宝贝</span>
+                        <span class="tab" data-type="store">天猫</span>
+                    </div>
+                    <div class="search-form">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">搜索</button>
+                    </div>
+                    <div class="hot-words">
+                        <a href="list.html?keyword=手机">手机</a>
+                        <a href="list.html?keyword=女装">女装</a>
+                        <a href="list.html?keyword=男装">男装</a>
+                        <a href="list.html?keyword=化妆品">化妆品</a>
+                        <a href="list.html?keyword=笔记本">笔记本</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">首页</a>
+                <span>›</span>
+                <span id="breadcrumb-current">商品列表</span>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-item">
+                    <span class="filter-label">分类：</span>
+                    <div class="filter-options" id="filter-category">
+                        <span class="option active" data-value="">全部</span>
+                        <span class="option" data-value="服装">服装</span>
+                        <span class="option" data-value="数码">数码</span>
+                        <span class="option" data-value="美妆">美妆</span>
+                        <span class="option" data-value="家居">家居</span>
+                        <span class="option" data-value="食品">食品</span>
+                        <span class="option" data-value="运动">运动</span>
+                        <span class="option" data-value="图书">图书</span>
+                        <span class="option" data-value="母婴">母婴</span>
+                    </div>
+                </div>
+                <div class="filter-item">
+                    <span class="filter-label">价格：</span>
+                    <div class="filter-options price-range" id="filter-price">
+                        <span class="option active" data-min="0" data-max="">全部</span>
+                        <span class="option" data-min="0" data-max="50">50元以下</span>
+                        <span class="option" data-min="50" data-max="100">50-100元</span>
+                        <span class="option" data-min="100" data-max="200">100-200元</span>
+                        <span class="option" data-min="200" data-max="500">200-500元</span>
+                        <span class="option" data-min="500" data-max="">500元以上</span>
+                    </div>
+                </div>
+                <div class="filter-item">
+                    <span class="filter-label">品牌：</span>
+                    <div class="filter-options" id="filter-brand">
+                        <span class="option active" data-value="">全部</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sort-section">
+                <div class="sort-options">
+                    <span class="sort-label">排序：</span>
+                    <span class="sort-item active" data-sort="default">综合</span>
+                    <span class="sort-item" data-sort="sales">销量</span>
+                    <span class="sort-item" data-sort="price-asc">价格↑</span>
+                    <span class="sort-item" data-sort="price-desc">价格↓</span>
+                </div>
+                <div class="view-toggle">
+                    <span class="view-icon grid-view active" data-view="grid">☰</span>
+                    <span class="view-icon list-view" data-view="list">≡</span>
+                </div>
+            </div>
+            
+            <div class="product-list-container" id="product-list">
+            </div>
+            
+            <div class="pagination" id="pagination">
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>购物指南</h4>
+                    <ul>
+                        <li><a href="#">购物流程</a></li>
+                        <li><a href="#">会员介绍</a></li>
+                        <li><a href="#">生活旅行</a></li>
+                        <li><a href="#">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>配送方式</h4>
+                    <ul>
+                        <li><a href="#">上门自提</a></li>
+                        <li><a href="#">211限时达</a></li>
+                        <li><a href="#">快递配送</a></li>
+                        <li><a href="#">海外配送</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>支付方式</h4>
+                    <ul>
+                        <li><a href="#">货到付款</a></li>
+                        <li><a href="#">在线支付</a></li>
+                        <li><a href="#">分期付款</a></li>
+                        <li><a href="#">邮局汇款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>售后服务</h4>
+                    <ul>
+                        <li><a href="#">售后政策</a></li>
+                        <li><a href="#">价格保护</a></li>
+                        <li><a href="#">取消订单</a></li>
+                        <li><a href="#">返修/退换货</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-info">
+                <p>联系方式：400-800-8888 | 邮箱：service@taobao.com</p>
+                <p>友情链接：<a href="#">天猫</a> | <a href="#">聚划算</a> | <a href="#">飞猪</a> | <a href="#">支付宝</a></p>
+                <p class="copyright">© 2024 淘宝风格购物商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/list.js"></script>
+</body>
+</html>
